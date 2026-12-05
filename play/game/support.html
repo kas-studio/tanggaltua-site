@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1E1A30" />
+    <title>Bantuan Pemain &amp; Dukungan Resmi | Tanggal Tua — KAS Studio</title>
+    <meta
+      name="description"
+      content="Pusat bantuan pemain, pemulihan pembelian App Store / Google Play, akses Closed Beta terpantau, dan hak privasi UU PDP untuk Tanggal Tua oleh KAS Studio."
+    />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body { font: 16px/1.6 system-ui, -apple-system, sans-serif; color: #2c1e26; background: #fff8ec; margin: 0; }
+      main { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+      .kicker { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; color: #9a3412; background: #ffedd5; border: 1.5px solid #f27d42; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+      h1 { font-size: 26px; margin: 0 0 6px; line-height: 1.2; }
+      h2 { font-size: 18px; margin-top: 26px; margin-bottom: 8px; }
+      .muted { color: #6b564e; font-size: 14px; margin-top: 0; }
+      .card { background: #ffffff; border: 2px solid #2c1e26; border-radius: 18px; padding: 20px; margin-top: 16px; box-shadow: 0 4px 0 #2c1e26; }
+      label { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 5px; color: #2c1e26; }
+      .field { margin-bottom: 13px; }
+      input[type="text"], input[type="email"], select, textarea {
+        width: 100%; font: inherit; font-size: 15px; padding: 10px 12px; border: 2px solid #2c1e26; border-radius: 11px; background: #fffdf9; color: #2c1e26;
+      }
+      textarea { min-height: 96px; resize: vertical; }
+      .consent { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; font-weight: 500; margin: 12px 0 14px; cursor: pointer; }
+      .consent input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; }
+      .btn {
+        display: inline-block; width: 100%; padding: 12px 18px; font: inherit; font-weight: 900; font-size: 15px;
+        color: #fff; background: #e8632a; border: 2px solid #2c1e26; border-radius: 12px; cursor: pointer; box-shadow: 0 3px 0 #2c1e26;
+      }
+      .btn:disabled { opacity: 0.65; cursor: progress; }
+      .status { margin-top: 12px; padding: 12px 14px; border-radius: 11px; font-size: 14px; font-weight: 700; display: none; }
+      .status.ok { display: block; background: #dcfce7; border: 1.5px solid #15803d; color: #14532d; }
+      .status.warn { display: block; background: #fef3c7; border: 1.5px solid #b45309; color: #78350f; }
+      .hidden { display: none !important; }
+      a { color: #c2410c; font-weight: 700; }
+      code { background: #f5ebe0; padding: 2px 6px; border-radius: 5px; font-size: 13.5px; }
+      .hp-trap { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+    </style>
+    <script defer src="https://admin.kasstudio.id/beacon.js" data-brand="tanggal-tua"></script>
+  </head>
+  <body>
+    <main>
+      <span class="kicker">KAS STUDIO • DUKUNGAN PEMAIN &amp; BETA TERPANTAU</span>
+      <h1>Pusat Bantuan Tanggal Tua (Player Support)</h1>
+      <p class="muted">
+        Pengendali Data Pribadi &amp; Penerbit: <strong>KAS Studio</strong> (Jakarta Selatan, Indonesia). Seluruh laporan bug, pemulihan pembelian, dan pendaftaran iOS TestFlight / Google Play Closed Testing dikelola terpusat melalui <strong>KAS Admin</strong> (<code>admin.kasstudio.id</code>) sesuai <strong>UU No. 27 Tahun 2022 (UU PDP)</strong>.
+      </p>
+
+      <div class="card">
+        <h2 style="margin-top:0;">Kirim Tiket Bantuan / Permohonan Beta Resmi</h2>
+        <form id="tt-support-form" novalidate>
+          <input type="text" name="website_hp" class="hp-trap" tabindex="-1" autocomplete="off" />
+
+          <div class="field">
+            <label for="tt-cat">Kategori Permohonan *</label>
+            <select id="tt-cat" required>
+              <option value="support">Bantuan Pemain / Laporan Bug (Player Support)</option>
+              <option value="demo_access">Akses Closed Beta Terpantau (iOS TestFlight / Google Play)</option>
+              <option value="billing_refund">Pemulihan Pembelian IAP (App Store / Google Play)</option>
+              <option value="press_screener">Media, Kreator &amp; Press Kit</option>
+              <option value="partnership">Kerja Sama &amp; Kolaborasi</option>
+              <option value="privacy_kids">Hak Data Pribadi / Penghapusan Data (UU PDP)</option>
+            </select>
+          </div>
+
+          <div class="field" id="tt-platform-wrap">
+            <label for="tt-platform">Platform Perangkat *</label>
+            <select id="tt-platform" required>
+              <option value="ios_testflight">iPhone / iPad (Apple TestFlight / App Store)</option>
+              <option value="android_play">Android (Google Play Store)</option>
+              <option value="web_screener" selected>Web / Desktop</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="tt-name">Nama / Panggilan *</label>
+            <input id="tt-name" type="text" required placeholder="Contoh: Raka" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="tt-email">Email Kontak Utama *</label>
+            <input id="tt-email" type="email" required placeholder="nama@domain.com" autocomplete="email" />
+          </div>
+
+          <div class="field hidden" id="tt-store-email-wrap">
+            <label for="tt-store-email">Email Akun Apple ID (TestFlight) atau Google Play *</label>
+            <input id="tt-store-email" type="email" placeholder="Email akun toko aplikasi untuk aktivasi kursi beta" autocomplete="email" />
+          </div>
+
+          <div class="field">
+            <label for="tt-device">Tipe HP &amp; Versi OS (Opsional)</label>
+            <input id="tt-device" type="text" placeholder="Contoh: iPhone 15 iOS 18 / Samsung A54 Android 15" />
+          </div>
+
+          <div class="field">
+            <label for="tt-msg">Pesan / Detail Kendala *</label>
+            <textarea id="tt-msg" required placeholder="Ceritakan kendala, langkah kejadian, atau permohonanmu..."></textarea>
+          </div>
+
+          <label class="consent">
+            <input id="tt-optin" type="checkbox" />
+            <span>
+              <strong>Opsional:</strong> Kirim kabar rilis game baru &amp; pembaruan besar dari <strong>KAS Studio</strong> (tidak dicentang secara bawaan sesuai pemisahan tujuan UU PDP).
+            </span>
+          </label>
+
+          <button type="submit" class="btn" id="tt-submit">Kirim ke KAS Studio →</button>
+          <div id="tt-status" class="status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0;">Jalur Email Resmi &amp; Hak Privasi (UU PDP Pasal 43)</h2>
+        <ul>
+          <li><strong>Dukungan Pemain &amp; Pemulihan IAP:</strong> <code>halo&#64;tanggaltua.id</code> (respon 1–2 hari kerja)</li>
+          <li><strong>Privasi &amp; Penghapusan Data Pribadi:</strong> <code>privacy&#64;kasstudio.id</code> (<code>admin.kasstudio.id/privacy</code>)</li>
+          <li><strong>Kebijakan Privasi Lengkap:</strong> <a href="privacy.html">Kebijakan Privasi Tanggal Tua</a></li>
+        </ul>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const ENDPOINTS = [
+          'https://admin.kasstudio.id/api/public/inquiries',
+          'https://kas-admin.vercel.app/api/public/inquiries',
+        ];
+        const catEl = document.getElementById('tt-cat');
+        const platEl = document.getElementById('tt-platform');
+        const storeWrap = document.getElementById('tt-store-email-wrap');
+        const storeInput = document.getElementById('tt-store-email');
+        const form = document.getElementById('tt-support-form');
+        const btn = document.getElementById('tt-submit');
+        const statusEl = document.getElementById('tt-status');
+
+        function syncCategoryUi() {
+          const isDemo = catEl.value === 'demo_access';
+          storeWrap.classList.toggle('hidden', !isDemo);
+          storeInput.required = isDemo;
+          if (isDemo && platEl.value === 'web_screener') {
+            platEl.value = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'ios_testflight' : 'android_play';
+          }
+        }
+        catEl.addEventListener('change', syncCategoryUi);
+        syncCategoryUi();
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (form.querySelector('[name="website_hp"]').value) return;
+
+          const category = catEl.value;
+          const platform = platEl.value;
+          const fullName = document.getElementById('tt-name').value.trim();
+          const workEmail = document.getElementById('tt-email').value.trim().toLowerCase();
+          const storeAccountEmail = storeInput.value.trim().toLowerCase();
+          const deviceNote = document.getElementById('tt-device').value.trim();
+          const message = document.getElementById('tt-msg').value.trim();
+          const marketingOptIn = Boolean(document.getElementById('tt-optin').checked);
+
+          if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail) || message.length < 5) {
+            statusEl.className = 'status warn';
+            statusEl.textContent = 'Mohon lengkapi nama, alamat email aktif, dan pesan (minimal 5 karakter).';
+            return;
+          }
+          if (category === 'demo_access' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(storeAccountEmail)) {
+            statusEl.className = 'status warn';
+            statusEl.textContent = 'Masukkan email Apple ID (TestFlight) atau Google Play untuk aktivasi kursi Closed Beta.';
+            return;
+          }
+
+          btn.disabled = true;
+          btn.textContent = 'Mengirim ke KAS Admin...';
+          statusEl.className = 'status';
+          statusEl.textContent = '';
+
+          const params = new URLSearchParams(window.location.search);
+          const payload = {
+            gameSlug: 'tanggal-tua',
+            category,
+            platform,
+            fullName,
+            workEmail,
+            storeAccountEmail: storeAccountEmail || undefined,
+            deviceNote: deviceNote || undefined,
+            marketingOptIn,
+            privacyConsentVersion: 'uupdp-2026.11',
+            utmSource: params.get('utm_source') || 'support_page',
+            message,
+          };
+
+          let ok = false;
+          for (const ep of ENDPOINTS) {
+            try {
+              const ctrl = new AbortController();
+              const tid = setTimeout(() => ctrl.abort(), 8000);
+              const res = await fetch(ep, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+                signal: ctrl.signal,
+              });
+              clearTimeout(tid);
+              if (res.ok) {
+                ok = true;
+                break;
+              }
+            } catch (_) {}
+          }
+
+          btn.disabled = false;
+          btn.textContent = 'Kirim ke KAS Studio →';
+
+          if (ok) {
+            form.reset();
+            syncCategoryUi();
+            statusEl.className = 'status ok';
+            statusEl.textContent = 'Terima kasih! Pesanmu sudah tercatat di KAS Admin dan akan dibalas melalui halo@tanggaltua.id.';
+          } else {
+            const subj = encodeURIComponent('[Support Tanggal Tua] ' + category + ' – ' + fullName);
+            const body = encodeURIComponent(
+              'Nama: ' + fullName + '\nEmail: ' + workEmail +
+              (storeAccountEmail ? '\nStore Email: ' + storeAccountEmail : '') +
+              '\nPlatform: ' + platform + '\nPerangkat: ' + (deviceNote || '-') + '\n\n' + message
+            );
+            statusEl.className = 'status warn';
+            statusEl.innerHTML = 'Koneksi sedang terbatas. Klik <a href="mailto:halo@tanggaltua.id?subject=' + subj + '&body=' + body + '">kirim langsung ke halo@tanggaltua.id</a>.';
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "Tanggal Tua: Pejuang Gajian",
+  "short_name": "Tanggal Tua",
+  "description": "Simulasi pejuang gajian offline — atur gaji pas-pasan 11 hari menuju Tanggal 1, masak 36 resep Magic Com 450VA, susun kulkas 5x4, dan tolak godaan.",
+  "lang": "id-ID",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F6FA",
+  "theme_color": "#1E1A30",
+  "categories": ["games", "simulation", "strategy"],
+  "icons": [
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "prefer_related_applications": true,
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=id.kasstudio.tanggaltua",
+      "id": "id.kasstudio.tanggaltua"
+    }
+  ]
+}
